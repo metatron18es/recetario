@@ -5,6 +5,7 @@ import { authRouter } from './routes/auth.js'
 import { recipesRouter } from './routes/recipes.js'
 import { allergiesRouter } from './routes/allergies.js'
 import { preferencesRouter } from './routes/preferences.js'
+import { calendarRouter } from './routes/calendar.js'
 import { imagesRouter } from './routes/images.js'
 import { UPLOADS_DIR } from './lib/storage.js'
 
@@ -26,6 +27,7 @@ export function createApp() {
   app.use('/api', recipesRouter)
   app.use('/api', allergiesRouter)
   app.use('/api', preferencesRouter)
+  app.use('/api', calendarRouter)
   app.use('/uploads', express.static(UPLOADS_DIR, { fallthrough: false }))
 
   return app
