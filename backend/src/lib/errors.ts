@@ -39,6 +39,9 @@ const MESSAGES = {
   IMAGE_NOT_FOUND: 'An image file does not exist; upload it first',
   INVALID_IMAGES: 'Invalid image list or too many images',
   INGREDIENTS_LOAD_FAILED: 'Could not load ingredients',
+  INVALID_ALLERGIES: 'Invalid allergy list: ids must exist and custom names must be 1-40 characters (max 10)',
+  ALLERGIES_LOAD_FAILED: 'Could not load allergies',
+  ALLERGIES_UPDATE_FAILED: 'Could not save allergies',
 } as const
 
 export type ErrorCode = keyof typeof MESSAGES
