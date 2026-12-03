@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Recetario — Planificación y estado</title><style>@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; font-family: 'Liberation Sans', Arial, sans-serif; color: #20261f; font-size: 13px; line-height: 1.5 }
+.page { width: 794px; height: 1122px; position: relative; page-break-after: always; overflow: hidden }
+.page:last-child { page-break-after: auto }
+.wrap { position: absolute; left: 76px; right: 76px }
+.head { top: 36px; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #5b6358; padding-bottom: 8px; border-bottom: 1px solid #e4e1d8 }
+.head b { color: #1f3821 }
+h1 { top: 74px; margin: 0; display: flex; align-items: center; gap: 14px; font-size: 24px; color: #1f3821; font-weight: 700 }
+h1 .n { font-size: 40px; color: transparent; -webkit-text-stroke: 1.6px #c1622d; line-height: 1 }
+h1::after { content: ''; flex: 1; height: 1px; background: #e4e1d8; margin-top: 8px }
+.intro { top: 134px; border-left: 3px solid #c1622d; padding: 0 0 0 14px; margin: 0; text-align: justify; font-size: 13.5px }
+.fig { top: 196px; background: #faf6ef; border: 1px solid #e4e1d8; border-radius: 10px; padding: 14px 16px }
+.fig img { display: block; width: 100% }
+.cap { text-align: center; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #5b6358 }
+.leg { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 20px; font-size: 11.5px; line-height: 1.45 }
+.leg b { color: #1f3821 }
+.foot { bottom: 36px; display: flex; justify-content: space-between; font-size: 10.5px; color: #5b6358; border-top: 1px solid #e4e1d8; padding-top: 8px }
+.av { position:absolute; left:76px; right:76px; top:760px; border-collapse:collapse; font-size:11px }
+.av th { text-align:left; background:#1f3821; color:#fff; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:6px 8px }
+.av td { padding:5px 8px; border-bottom:1px solid #e4e1d8 }
+.av .c { text-align:center; width:64px }
+.av i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px }
+.av tr:nth-child(even) td { background:#faf6ef }
+.av .t td { font-weight:700; border-top:2px solid #1f3821 }
+
+.lnk { color:#c1622d; text-decoration:underline }
+.tbl { position:absolute; left:76px; right:76px; top:510px; width:642px; border-collapse:collapse; font-size:12px }
+.tbl th { text-align:left; background:#1f3821; color:#fff; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:9px 10px }
+.tbl td { padding:10px; border-bottom:1px solid #e4e1d8; vertical-align:top }
+.tbl tr:nth-child(even) td { background:#faf6ef }
+.tbl td:first-child { font-weight:700; color:#1f3821 }
+.tbl td:nth-child(2),.tbl td:nth-child(3) { color:#5b6358; white-space:nowrap }
+.box { position:absolute; background:#faf6ef; border:1px solid #e4e1d8; border-left:3px solid #3a5a40; border-radius:6px; padding:14px 16px; font-size:12.5px; line-height:1.55 }
+.box b.t { display:block; font-size:14px; color:#1f3821; margin-bottom:6px }
+.box.w { background:#f3efe6; border-left-color:#c1622d }
+code { background:#f3efe6; padding:1px 5px; border-radius:3px; font-size:11.5px }
+</style></head><body><section class="page"><div class="wrap head"><span><b>RECETARIO</b> — MEMORIA TÉCNICA</span><span>PLANIFICACIÓN</span></div>
+<h1 class="wrap"><span class="n">04</span>Planificación</h1>
+<p class="wrap intro">El proyecto se organiza en cinco fases con fecha de entrega fija marcada por el tutor, gestionadas mediante un tablero Kanban en GitHub (no sprints cerrados, al ser un desarrollo individual sin equipo con el que coordinar iteraciones).</p>
+<div class="wrap fig" style="top:196px"><svg viewBox='0 0 640 230' width='100%' font-family="'Liberation Sans',Arial,sans-serif"><line x1='150.0' y1='26' x2='150.0' y2='190' stroke='#e4e1d8'/><text x='150.0' y='18' font-size='8.5' fill='#5b6358' text-anchor='middle'>13 Oct</text><line x1='213.0' y1='26' x2='213.0' y2='190' stroke='#e4e1d8'/><text x='213.0' y='18' font-size='8.5' fill='#5b6358' text-anchor='middle'>26 Oct</text><line x1='280.8' y1='26' x2='280.8' y2='190' stroke='#e4e1d8'/><text x='280.8' y='18' font-size='8.5' fill='#5b6358' text-anchor='middle'>9 Nov</text><line x1='416.5' y1='26' x2='416.5' y2='190' stroke='#e4e1d8'/><text x='416.5' y='18' font-size='8.5' fill='#5b6358' text-anchor='middle'>7 Dic</text><line x1='586.1' y1='26' x2='586.1' y2='190' stroke='#e4e1d8'/><text x='586.1' y='18' font-size='8.5' fill='#5b6358' text-anchor='middle'>11 Ene</text><line x1='620.0' y1='26' x2='620.0' y2='190' stroke='#e4e1d8'/><text x='620.0' y='18' font-size='8.5' fill='#5b6358' text-anchor='middle'>18 Ene</text><text x='140' y='47' font-size='9' font-weight='700' fill='#20261f' text-anchor='end'>Introducción y objetivos</text><rect x='150.0' y='36' width='63.0' height='15' rx='5' fill='#1f3821'/><text x='218.0' y='47' font-size='8.5' fill='#5b6358' text-anchor='start'>13 Oct – 25 Oct</text><text x='140' y='77' font-size='9' font-weight='700' fill='#20261f' text-anchor='end'>Planificación y tecnologías</text><rect x='213.0' y='66' width='67.8' height='15' rx='5' fill='#3a5a40'/><text x='285.8' y='77' font-size='8.5' fill='#5b6358' text-anchor='start'>26 Oct – 8 Nov</text><text x='140' y='107' font-size='9' font-weight='700' fill='#20261f' text-anchor='end'>Prototipo (~50%)</text><rect x='280.8' y='96' width='135.7' height='15' rx='5' fill='#5f8060'/><text x='421.5' y='107' font-size='8.5' fill='#5b6358' text-anchor='start'>9 Nov – 6 Dic</text><text x='140' y='137' font-size='9' font-weight='700' fill='#20261f' text-anchor='end'>Cierre, calidad y despliegue</text><rect x='416.5' y='126' width='169.6' height='15' rx='5' fill='#c1622d'/><text x='411.5' y='137' font-size='8.5' fill='#5b6358' text-anchor='end'>7 Dic – 10 Ene</text><text x='140' y='167' font-size='9' font-weight='700' fill='#20261f' text-anchor='end'>Defensa ante tribunal</text><rect x='586.1' y='156' width='38.8' height='15' rx='5' fill='#8c4a2f'/><text x='581.1' y='167' font-size='8.5' fill='#5b6358' text-anchor='end'>11 Ene – 18 Ene</text><line x1='397.1' y1='26' x2='397.1' y2='196' stroke='#c1622d' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M393.1,204 l4,-8 l4,8 z' fill='#c1622d'/><text x='397.1' y='218' font-size='8.5' font-weight='700' fill='#c1622d' text-anchor='middle'>Hoy · 3 Dic</text></svg></div><div class="wrap cap" style="top:462px">Cronograma del proyecto · cinco fases · octubre 2026 – enero 2027 · estado a 3 de diciembre</div>
+<table class="tbl"><tr><th>Fase</th><th>Periodo</th><th>Duración</th><th>Qué incluye</th></tr><tr><td>Introducción y objetivos</td><td>13–25 oct</td><td>13 días</td><td>Backlog de historias de usuario, elección del stack tecnológico, apartados 1-2 de la memoria</td></tr><tr><td>Planificación y tecnologías</td><td>26 oct – 8 nov</td><td>14 días</td><td>Diagrama entidad-relación, diagrama de arquitectura, diagrama de flujo funcional, cronograma, mockups, esqueleto desplegado</td></tr><tr><td>Prototipo (~50%)</td><td>9 nov – 6 dic</td><td>28 días</td><td>Autenticación, CRUD de recetas, preferencias nutricionales, motor de reglas, diseño del protocolo de pruebas</td></tr><tr><td>Cierre, calidad y despliegue</td><td>7 dic – 10 ene</td><td>35 días</td><td>Calendario semanal editable, tests automatizados, despliegue final en producción, resto de apartados de la memoria</td></tr><tr><td>Defensa ante tribunal</td><td>11–18 ene</td><td>8 días</td><td>Ensayo cronometrado de la exposición oral</td></tr></table>
+<p class="wrap" style="top:880px;font-size:12.5px;line-height:1.55">El desglose completo en tareas, con las etiquetas de epic y prioridad, está en el <a class="lnk" href="https://github.com/users/metatron18es/projects/1">tablero Kanban del proyecto</a> y en los <a class="lnk" href="https://github.com/metatron18es/recetario/milestones">hitos del repositorio</a>, donde cada fase es un hito con su fecha límite y las tareas (issues) asignadas.</p>
+<div class="wrap foot"><span>Proyecto Intermodular</span><span>3</span></div></section>
+<section class="page"><div class="wrap head"><span><b>RECETARIO</b> — MEMORIA TÉCNICA</span><span>CONTROL DE VERSIONES</span></div>
+<h1 class="wrap"><span class="n">15</span>Control de versiones y estado del proyecto</h1>
+<p class="wrap intro" style="top:134px">El código se versiona con Git y se aloja en un <a class="lnk" href="https://github.com/metatron18es/recetario">repositorio público de GitHub</a>. Al ser un desarrollo individual, el flujo de trabajo es sencillo: cada historia de usuario se desarrolla en su propia rama (<code>feature/us-XX-descripcion</code>), con commits pequeños y descriptivos, y se integra en <code>main</code> mediante un pull request, lo que deja un historial organizado y revisable aunque no haya otra persona revisando.</p>
+<div class="box" style="left:76px;width:303px;top:290px;height:104px"><b class="t">CI automática</b>GitHub Actions construye y prueba backend y frontend en cada pull request hacia <code>main</code> y en cada subida a <code>main</code>.</div>
+<div class="box" style="left:395px;width:323px;top:290px;height:104px"><b class="t">Tablero Kanban</b>Backlog → Lista para hacer → En progreso → En revisión/test → Hecho.</div>
+<div class="box w" style="left:76px;right:76px;top:420px"><b class="t">Estado del proyecto a 3 de diciembre de 2026</b>El prototipo es funcional: registro e inicio de sesión con JWT en cookie httpOnly, rol de administrador, recetas con fotos, búsqueda y filtros, alergias y dieta, y generación automática del calendario semanal con control de variedad. Se han integrado 111 pull requests en <code>main</code>, el backend cuenta con 99 tests automáticos y hay un protocolo de pruebas manuales de 50 casos, del que ya se han ejecutado los de la API (19 de 20 pasan). El esqueleto publicado en Vercel, con PostgreSQL en Neon, es la base del despliegue final.</div>
+<div class="wrap foot"><span>Proyecto Intermodular</span><span>16</span></div></section></body></html>
