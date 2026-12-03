@@ -377,6 +377,13 @@ export const useRecetarioStore = defineStore('recetario', {
       const entrada = this.calendario.find((e) => e.diaSemana === dia && e.tipoComida === tipoComida)
       if (entrada) entrada.recetaId = recetaId
     },
+    // US-12: sustituye el calendario por el generado por la API (los huecos sin receta quedan vacíos).
+    cargarCalendarioApi(entradas: { day: string; mealType: TipoComida; recipeId: number }[]) {
+      for (const e of this.calendario) {
+        const nueva = entradas.find((x) => x.day === e.diaSemana && x.mealType === e.tipoComida)
+        e.recetaId = nueva?.recipeId ?? null
+      }
+    },
     // US-05: mezcla el catálogo de la API con el del prototipo (mismos ids en una base con el seed).
     cargarCatalogo(lista: { id: number; name: string; kcalPer100g: number; minDiet: string }[]) {
       for (const i of lista) {
