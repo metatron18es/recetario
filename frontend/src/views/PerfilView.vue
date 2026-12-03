@@ -4,17 +4,87 @@ import TpPageHeader from '../components/molecules/tp-page-header.vue'
 import TpSectionHeader from '../components/molecules/tp-section-header.vue'
 import TpButton from '../components/atoms/tp-button.vue'
 import TpCard from '../components/atoms/tp-card.vue'
+import TpChip from '../components/atoms/tp-chip.vue'
 import TpInput from '../components/atoms/tp-input.vue'
 import TpSelect from '../components/atoms/tp-select.vue'
 import TpChipGroup from '../components/molecules/tp-chip-group.vue'
 import TpNotification from '../components/molecules/tp-notification.vue'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRecetarioStore } from '../stores/recetario'
+import { guardarMisAlergias, listarAlergias, obtenerMisAlergias } from '../lib/api'
 
 const store = useRecetarioStore()
 const opcionesAlergia = computed(() => store.alergiasDisponibles.map((a) => ({ id: a.id, label: a.nombre })))
 
-const seleccionadas = computed(() => store.alergiasUsuario.length)
+// US-10: borrador de alergias; solo se guarda al pulsar "Guardar cambios".
+const seleccion = ref<number[]>([...store.alergiasUsuario])
+const propias = ref<string[]>([])
+const nueva = ref('')
+const error = ref('')
+const guardado = ref(false)
+const guardando = ref(false)
+
+const seleccionadas = computed(() => seleccion.value.length + propias.value.length)
+
+function alternar(id: number) {
+  const i = seleccion.value.indexOf(id)
+  if (i === -1) seleccion.value.push(id)
+  else seleccion.value.splice(i, 1)
+  guardado.value = false
+}
+
+function anadirPropia() {
+  const nombre = nueva.value.trim()
+  nueva.value = ''
+  if (!nombre) return
+  const existente = store.alergiasDisponibles.find((a) => a.nombre.toLowerCase() === nombre.toLowerCase())
+  if (existente) {
+    if (!seleccion.value.includes(existente.id)) seleccion.value.push(existente.id)
+  } else if (!propias.value.some((p) => p.toLowerCase() === nombre.toLowerCase())) {
+    propias.value.push(nombre)
+  }
+  guardado.value = false
+}
+
+function quitarPropia(nombre: string) {
+  propias.value = propias.value.filter((p) => p !== nombre)
+  guardado.value = false
+}
+
+function cancelar() {
+  seleccion.value = [...store.alergiasUsuario]
+  propias.value = []
+  nueva.value = ''
+  error.value = ''
+  guardado.value = false
+}
+
+async function guardar() {
+  guardando.value = true
+  error.value = ''
+  guardado.value = false
+  try {
+    const mias = await guardarMisAlergias({ allergyIds: seleccion.value, custom: propias.value })
+    // Las propias ya están creadas en el catálogo: se recarga para que pasen a ser opciones normales.
+    store.cargarAlergiasApi(await listarAlergias(), mias)
+    cancelar()
+    guardado.value = true
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'No se han podido guardar las alergias.'
+  } finally {
+    guardando.value = false
+  }
+}
+
+onMounted(async () => {
+  try {
+    const [catalogo, mias] = await Promise.all([listarAlergias(), obtenerMisAlergias()])
+    store.cargarAlergiasApi(catalogo, mias)
+    cancelar()
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'No se han podido cargar las alergias.'
+  }
+})
 </script>
 
 <template>
@@ -52,15 +122,25 @@ const seleccionadas = computed(() => store.alergiasUsuario.length)
 
     <tp-card>
       <tp-section-header title="Alergias e intolerancias" hint="Las recetas y el calendario excluirán automáticamente estos ingredientes." />
-      <tp-chip-group :options="opcionesAlergia" :selected="store.alergiasUsuario" @toggle="store.toggleAlergia" />
+      <tp-chip-group :options="opcionesAlergia" :selected="seleccion" @toggle="alternar" />
+      <div v-if="propias.length" class="own-list">
+        <tp-chip v-for="p in propias" :key="p" selectable selected @click="quitarPropia(p)">{{ p }} ✕</tp-chip>
+      </div>
+      <form class="own-add" @submit.prevent="anadirPropia">
+        <tp-input id="alergia-propia" label="Otra alergia o intolerancia" type="text" v-model="nueva" />
+        <tp-button type="submit" variant="secondary">Añadir</tp-button>
+      </form>
       <tp-notification type="warning">
         Tienes {{ seleccionadas }} limitaciones activas. Se usan para filtrar recetas y generar el calendario automático.
       </tp-notification>
     </tp-card>
 
+    <tp-notification v-if="error" type="error">{{ error }}</tp-notification>
+    <tp-notification v-if="guardado" type="success">Alergias guardadas.</tp-notification>
+
     <div class="form-actions">
-      <tp-button variant="secondary">Cancelar</tp-button>
-      <tp-button>Guardar cambios</tp-button>
+      <tp-button variant="secondary" :disabled="guardando" @click="cancelar">Cancelar</tp-button>
+      <tp-button :disabled="guardando" @click="guardar">Guardar cambios</tp-button>
     </div>
 
   </div>
@@ -107,4 +187,7 @@ const seleccionadas = computed(() => store.alergiasUsuario.length)
   display: flex;
   gap: 12px;
   justify-content: flex-end;
-}</style>
+}.own-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.own-add { display: flex; align-items: flex-end; gap: 12px; margin-top: 12px; }
+.own-add > :first-child { flex: 1; }
+</style>
