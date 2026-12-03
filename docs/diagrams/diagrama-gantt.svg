@@ -80,9 +80,9 @@
 <text x='30' y='617' font-size='12.5' fill='#1f3821' text-anchor='start' font-weight='700'>FASE 5 · Defensa ante tribunal</text>
 <rect x='860.7070707070708' y='603' width='49.292929292929216' height='16' rx='4' fill='#8a9a86' stroke='#8a9a86' stroke-width='0'/>
 <text x='854.7070707070708' y='616' font-size='10' fill='#5b6358' text-anchor='end'>11/1 – 18/1</text>
-<line x1='472.52525252525254' y1='68' x2='472.52525252525254' y2='650' stroke='#c1622d' stroke-width='2'/>
-<rect x='450.52525252525254' y='650' width='44' height='18' rx='3' fill='#c1622d' stroke='#c1622d' stroke-width='0'/>
-<text x='472.52525252525254' y='663' font-size='10' fill='#ffffff' text-anchor='middle' font-weight='700'>HOY</text>
+<line x1='625.8810325476993' y1='68' x2='625.8810325476993' y2='650' stroke='#c1622d' stroke-width='2'/>
+<rect x='603.8810325476993' y='650' width='44' height='18' rx='3' fill='#c1622d' stroke='#c1622d' stroke-width='0'/>
+<text x='625.8810325476993' y='663' font-size='10' fill='#ffffff' text-anchor='middle' font-weight='700'>HOY</text>
 <path d='M645.0505050505051,640 l7,7 l-7,7 l-7,-7 z' fill='#c1622d'/>
 <text x='657.0505050505051' y='653' font-size='10' fill='#c1622d' text-anchor='start' font-weight='700'>Fin del prototipo · 6/12</text>
 <rect x='30' y='690' width='880' height='56' rx='8' fill='#ffffff' stroke='#e4e1d8' stroke-width='1.2'/>
