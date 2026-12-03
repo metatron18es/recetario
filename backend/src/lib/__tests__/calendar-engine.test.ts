@@ -55,4 +55,25 @@ describe('generateCalendar', () => {
     const r = generateCalendar(base.filter((x) => x.mealType !== 'Cena'), prefs)
     expect(r).toEqual({ ok: false, missingMealTypes: ['Cena'] })
   })
+
+  describe('variety (US-13)', () => {
+    const pool = MEAL_TYPES.flatMap((m, i) => [recipe(i * 10 + 1, m, 400), recipe(i * 10 + 2, m, 400), recipe(i * 10 + 3, m, 400), recipe(i * 10 + 4, m, 400)])
+    const uses = (r: ReturnType<typeof generateCalendar>) => {
+      const c = new Map<number, number>()
+      if (r.ok) for (const e of r.entries) c.set(e.recipeId, (c.get(e.recipeId) ?? 0) + 1)
+      return c
+    }
+
+    it('never exceeds maxRepeats when there are enough recipes', () => {
+      const r = generateCalendar(pool, { ...prefs, maxRepeats: 2 })
+      expect(Math.max(...uses(r).values())).toBeLessThanOrEqual(2)
+      expect(r.ok && r.repeatedRecipeIds).toEqual([])
+    })
+
+    it('completes the calendar and reports the repeats when recipes are not enough', () => {
+      const r = generateCalendar(base, { ...prefs, maxRepeats: 2 })
+      expect(r.ok && r.entries).toHaveLength(35)
+      expect(r.ok && r.repeatedRecipeIds.sort()).toEqual([1, 2, 3, 4, 5])
+    })
+  })
 })
