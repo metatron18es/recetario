@@ -84,5 +84,5 @@
 <line x1='762' y1='490' x2='762' y2='569' stroke='#c1622d' stroke-width='1.8' stroke-dasharray='6 4' marker-end='url(#arrowT)'/>
 <text x='772' y='534' font-size='11' fill='#c1622d' text-anchor='start' font-style='italic'>despliegue automático</text>
 <text x='772' y='550' font-size='11' fill='#c1622d' text-anchor='start' font-style='italic'>tras cada push a main</text>
-<text x='30' y='788' font-size='11' fill='#5b6358' text-anchor='start'>El frontend en producción llama a la API por HTTPS con el JWT en la cabecera Authorization.</text>
+<text x='30' y='788' font-size='11' fill='#5b6358' text-anchor='start'>El frontend en producción llama a la API por HTTPS con el JWT en una cookie httpOnly (SameSite=None; Secure).</text>
 </svg>
