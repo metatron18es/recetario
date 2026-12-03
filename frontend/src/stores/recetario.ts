@@ -365,6 +365,10 @@ export const useRecetarioStore = defineStore('recetario', {
       this.alergiasDisponibles = catalogo.map((a) => ({ id: a.id, nombre: a.name }))
       this.alergiasUsuario = mias.map((a) => a.id)
     },
+    // US-11: dieta y objetivo calórico según la API.
+    cargarPreferenciasApi(p: { dietType: string; dailyCalorieGoal: number }) {
+      this.preferencia = { tipoDieta: p.dietType as TipoDieta, objetivoCaloricoDiario: p.dailyCalorieGoal } as PreferenciaNutricional
+    },
     toggleComprado(ingredienteId: number) {
       if (this.comprados.has(ingredienteId)) this.comprados.delete(ingredienteId)
       else this.comprados.add(ingredienteId)

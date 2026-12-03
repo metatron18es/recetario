@@ -42,6 +42,9 @@ const MESSAGES = {
   INVALID_ALLERGIES: 'Invalid allergy list: ids must exist and custom names must be 1-40 characters (max 10)',
   ALLERGIES_LOAD_FAILED: 'Could not load allergies',
   ALLERGIES_UPDATE_FAILED: 'Could not save allergies',
+  INVALID_PREFERENCES: 'Invalid preferences: unknown diet type or daily calorie goal outside 800-5000',
+  PREFERENCES_LOAD_FAILED: 'Could not load preferences',
+  PREFERENCES_UPDATE_FAILED: 'Could not save preferences',
 } as const
 
 export type ErrorCode = keyof typeof MESSAGES

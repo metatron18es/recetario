@@ -207,3 +207,28 @@ export async function guardarMisAlergias(datos: { allergyIds: number[]; custom: 
   if (!res.ok) throw new Error(textoDeError(body.error?.code))
   return body
 }
+
+export interface PreferenciasApi {
+  dietType: string
+  dailyCalorieGoal: number
+}
+
+// US-11: dieta y objetivo calórico del usuario de la sesión.
+export async function obtenerMisPreferencias(): Promise<PreferenciasApi> {
+  const res = await fetch(`${API_URL}/api/me/preferences`, { credentials: 'include' })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(textoDeError(body.error?.code))
+  return body
+}
+
+export async function guardarMisPreferencias(datos: PreferenciasApi): Promise<PreferenciasApi> {
+  const res = await fetch(`${API_URL}/api/me/preferences`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+  })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(textoDeError(body.error?.code))
+  return body
+}
