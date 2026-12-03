@@ -1,0 +1,117 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tupper (Recetario) — Informe de la tercera entrega</title><style>
+@page { size: A4; margin: 16mm 16mm 18mm }
+* { box-sizing: border-box }
+body { margin: 0; font-family: 'Liberation Sans', Arial, sans-serif; color: #20261f; font-size: 11.2pt; line-height: 1.5 }
+h1 { font-size: 25pt; line-height: 1.1; margin: 0 0 4pt; color: #1f3821 }
+h2 { font-size: 15pt; color: #1f3821; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #c1622d; break-after: avoid }
+h3 { font-size: 11.5pt; margin: 12pt 0 3pt; color: #1f3821; break-after: avoid }
+p { margin: 0 0 6pt; text-align: justify }
+a { color: #c1622d }
+.sub { color: #5b6358; font-size: 11pt; margin-bottom: 10pt }
+.kpi { display: flex; gap: 8pt; margin: 8pt 0 4pt }
+.kpi div { flex: 1; background: #f3efe6; border-radius: 6pt; padding: 8pt 6pt; text-align: center }
+.kpi b { display: block; font-size: 19pt; color: #1f3821 }
+.kpi span { font-size: 8.5pt; color: #5b6358; text-transform: uppercase; letter-spacing: .05em }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 4pt 0 6pt }
+th { background: #1f3821; color: #fff; text-align: left; padding: 4pt 7pt; font-size: 8.5pt; letter-spacing: .06em; text-transform: uppercase }
+td { padding: 4pt 7pt; border-bottom: .6pt solid #e4e1d8; vertical-align: top }
+tr:nth-child(even) td { background: #faf6ef }
+td:first-child { font-weight: 700; color: #1f3821; white-space: nowrap }
+.ok { color: #2f6f3a; font-weight: 700 } .no { color: #c1622d; font-weight: 700 }
+figure { margin: 8pt 0 10pt; break-inside: avoid }
+figure img { width: 100%; border: .8pt solid #e4e1d8; border-radius: 5pt; display: block }
+figure.m { display: inline-block; width: 31%; margin-right: 2% }
+figure.m img { width: 100% }
+figcaption { font-size: 9pt; color: #5b6358; margin-top: 3pt }
+ul { margin: 0 0 6pt; padding-left: 16pt } li { margin-bottom: 3pt }
+.box { background: #f3efe6; border-left: 3pt solid #c1622d; padding: 7pt 10pt; margin: 8pt 0; break-inside: avoid; font-size: 10.5pt }
+.pb { break-before: page }
+code { background: #f3efe6; padding: 0 3pt; border-radius: 2pt; font-size: 9.5pt }
+</style></head><body>
+<p style="font-size:9pt;letter-spacing:.12em;color:#c1622d;font-weight:700;margin:0 0 6pt">DAW · PROYECTO INTERMODULAR · TERCERA ENTREGA (6 DE DICIEMBRE DE 2026)</p>
+<h1>Tupper — planificación semanal inteligente de comidas</h1>
+<p class="sub">Informe del estado del prototipo y de las dificultades encontradas · Roberto de la Casa Sotillo · estado a 3 de diciembre de 2026</p>
+
+<h2 style="margin-top:6pt">1. Dónde está el proyecto</h2>
+<p>Tupper (nombre de trabajo en el repositorio: Recetario) permite guardar recetas, indicar alergias, dieta y objetivo calórico, y generar automáticamente un calendario semanal de comidas con una lista de la compra. El prototipo ya funciona de extremo a extremo: una interfaz Vue 3 que habla con una API Express y una base de datos PostgreSQL, con usuarios, roles y datos reales. Todas las historias de usuario previstas para esta entrega están terminadas; queda por hacer la fase de cierre (calendario editable, calidad, despliegue final y memoria).</p>
+<div class="kpi"><div><b>37 / 51</b><span>issues hechas</span></div><div><b>60</b><span>pull requests</span></div><div><b>99</b><span>tests automáticos</span></div><div><b>20</b><span>recetas de ejemplo</span></div></div>
+<table>
+<tr><th style="width:34%">Recurso</th><th>Enlace</th></tr>
+<tr><td>Repositorio</td><td><a href="https://github.com/metatron18es/recetario">github.com/metatron18es/recetario</a></td></tr>
+<tr><td>Aplicación desplegada</td><td><a href="https://recetario-ncgi.vercel.app">recetario-ncgi.vercel.app</a></td></tr>
+<tr><td>API (estado)</td><td><a href="https://recetario-nine-sage.vercel.app/api/health">recetario-nine-sage.vercel.app/api/health</a></td></tr>
+<tr><td>Tablero Kanban</td><td><a href="https://github.com/users/metatron18es/projects/1">github.com/users/metatron18es/projects/1</a></td></tr>
+<tr><td>Hitos de las entregas</td><td><a href="https://github.com/metatron18es/recetario/milestones">github.com/metatron18es/recetario/milestones</a></td></tr>
+<tr><td>Protocolo de pruebas</td><td><a href="https://github.com/metatron18es/recetario/blob/main/docs/pruebas/protocolo-pruebas.md">docs/pruebas/protocolo-pruebas.md</a></td></tr>
+<tr><td>Memoria técnica (entregas 1 a 3)</td><td><a href="https://github.com/metatron18es/recetario/blob/main/docs/entregas/memoria-tupper-entregas-1a3.pdf">docs/entregas/memoria-tupper-entregas-1a3.pdf</a></td></tr>
+</table>
+
+<h2>2. Qué se ha hecho en esta fase</h2>
+<table>
+<tr><th style="width:24%">Bloque</th><th>Resultado</th><th style="width:20%">Historias</th></tr>
+<tr><td>Prototipo de interfaz</td><td>Componentes, tokens de diseño, vistas, router y Storybook importados al repositorio en 4 pull requests.</td><td>—</td></tr>
+<tr><td>Autenticación y roles</td><td>Registro, login y logout con JWT en cookie httpOnly, sesión persistente y rol de administrador único.</td><td>US-01 a 04, 22</td></tr>
+<tr><td>Adaptación responsive</td><td>Barra inferior en móvil, barra superior en tablet y escritorio, calendario por día en pantallas pequeñas.</td><td>#79</td></tr>
+<tr><td>Recetas</td><td>Listado público paginado, detalle, creación, edición (autor o admin), borrado (admin, con aviso si está en uso), búsqueda por texto y tipo de comida, y fotos de recetas y pasos.</td><td>US-05 a 09, #87</td></tr>
+<tr><td>Contrato front/back</td><td>Paquete compartido con zod, middleware de validación y enum de Prisma para el tipo de comida.</td><td>#91 a 93</td></tr>
+<tr><td>Preferencias</td><td>Alergias (catálogo y alergias propias) y dieta con objetivo calórico, guardadas por usuario.</td><td>US-10, 11</td></tr>
+<tr><td>Calendario automático</td><td>Motor de reglas que respeta dieta y alergias, acerca el total diario al objetivo y limita las repeticiones de cada receta; aviso cuando no hay recetas suficientes.</td><td>US-12, 13</td></tr>
+<tr><td>Calidad</td><td>99 tests automáticos del backend y un protocolo de pruebas manuales de 50 casos.</td><td>#38</td></tr>
+</table>
+
+<h2 class="pb">3. Capturas de la aplicación</h2>
+<p>Capturas tomadas con la aplicación en local, con la API y la base de datos reales y 20 recetas de ejemplo.</p>
+<figure><img src="capturas/01-login.png"><figcaption>Figura 1. Acceso: registro e inicio de sesión.</figcaption></figure>
+<figure><img src="capturas/02-recetas.png"><figcaption>Figura 2. Listado de recetas con búsqueda por texto y filtro por tipo de comida (datos de la API).</figcaption></figure>
+<figure><img src="capturas/03-detalle.png"><figcaption>Figura 3. Detalle de una receta: ingredientes, calorías calculadas y pasos.</figcaption></figure>
+<figure><img src="capturas/04-nueva-receta.png"><figcaption>Figura 4. Formulario de creación de receta.</figcaption></figure>
+<figure><img src="capturas/05-calendario.png"><figcaption>Figura 5. Calendario semanal generado automáticamente, con máximo de dos repeticiones por receta.</figcaption></figure>
+<p>La misma interfaz en móvil: listado de recetas y calendario por día, con la barra de navegación inferior.</p>
+<figure class="m"><img src="capturas/07-recetas-movil.png"><figcaption>Figura 6. Recetas.</figcaption></figure><figure class="m"><img src="capturas/06-calendario-movil.png"><figcaption>Figura 7. Calendario.</figcaption></figure>
+
+<h2 class="pb">4. Estado de cada pantalla</h2>
+<p>Las pantallas se han ido conectando a la API una a una, partiendo de un prototipo con datos de ejemplo. Esto es lo que ya usa datos reales y lo que todavía no:</p>
+<table>
+<tr><th style="width:24%">Pantalla</th><th style="width:16%">Datos</th><th>Observaciones</th></tr>
+<tr><td>Acceso</td><td class="ok">API</td><td>Registro, login, logout y sesión persistente.</td></tr>
+<tr><td>Recetas (lista, detalle, crear, editar)</td><td class="ok">API</td><td>Incluye búsqueda, filtros, fotos y permisos por autor o administrador.</td></tr>
+<tr><td>Calendario</td><td class="no">Parcial</td><td>«Generar automáticamente» usa la API y guarda el resultado. Los filtros de dieta y alergias y el rótulo de la semana siguen viniendo de datos de ejemplo.</td></tr>
+<tr><td>Perfil y preferencias</td><td class="no">Parcial</td><td>Dieta, objetivo calórico y alergias vienen de la API. El nombre y el correo mostrados todavía son de ejemplo.</td></tr>
+<tr><td>Lista de la compra</td><td class="no">Ejemplo</td><td>Se deriva de los datos de ejemplo, no del calendario guardado en la base de datos.</td></tr>
+</table>
+<div class="box">Estas tres pantallas parciales se detectaron al preparar este informe, al contrastar las capturas con los datos de la API. Son la primera tarea de la fase de cierre.</div>
+
+<h2>5. Evolución</h2>
+<ul>
+<li><b>9 de noviembre:</b> el prototipo de interfaz entra en el repositorio (4 pull requests), junto con los diagramas de la fase y la memoria acumulada.</li>
+<li><b>10–13 de noviembre:</b> autenticación con rol de administrador, adaptación responsive, acceso de solo lectura para visitantes y la API de recetas completa (listado, detalle, crear, editar, borrar, buscar). Se introduce el paquete compartido del contrato front/back.</li>
+<li><b>18 de noviembre:</b> las pantallas de recetas pasan a leer la API, con búsqueda y filtros, validación en el servidor, enum del tipo de comida y fotos de recetas y pasos.</li>
+<li><b>3 de diciembre:</b> alergias, dieta y objetivo calórico, motor del calendario con variedad, generación desde la interfaz, viewports de Storybook y protocolo de pruebas.</li>
+</ul>
+<p>Son 40 pull requests integrados desde el 9 de noviembre (60 en todo el proyecto), uno por historia o tarea y todos con su issue en el tablero. Las fechas son las de integración en <code>main</code>; el trabajo de cada bloque se hizo en las ramas durante los días anteriores. Trabajar con una rama y un pull request por historia ha hecho que cada avance sea pequeño y revisable.</p>
+
+<h2>6. Dificultades encontradas</h2>
+<h3>Orden del desarrollo</h3>
+<p>Escribí por error el backend de autenticación antes de importar la interfaz y tuve que descartarlo para rehacerlo desde cero en su turno. Aprendí a respetar el orden de dependencias: autenticación antes que recetas (cada receta pertenece a un usuario), rol de administrador antes del borrado y preferencias antes del calendario.</p>
+<h3>Adaptar la interfaz a móvil</h3>
+<p>El prototipo estaba pensado para escritorio: por debajo de 1000 px la barra de navegación desbordaba. Hizo falta una issue propia (#79) y cuatro pull requests: tokens y puntos de corte, barra inferior en móvil, calendario por día y revisión de recetas.</p>
+<h3>Mantener el contrato entre frontend y backend</h3>
+<p>Los mismos valores (por ejemplo, los tipos de comida) estaban duplicados en la interfaz y la API y empezaban a divergir. Lo resolví con un paquete compartido con zod, un middleware de validación y un enum de Prisma. Al introducirlo apareció un fallo (#96): el paquete compartido no estaba declarado como dependencia y rompía el arranque.</p>
+<h3>Imágenes en un servidor sin disco persistente</h3>
+<p>Vercel no conserva ficheros entre ejecuciones, así que guardar las fotos en una carpeta del servidor no sirve en producción. Se resolvió con un módulo de almacenamiento intercambiable (carpeta local en desarrollo) y una tabla de imágenes por receta y por paso.</p>
+<h3>Sesión entre dos dominios</h3>
+<p>El frontend y la API están en dominios distintos de Vercel, y una cookie <code>SameSite=Lax</code> no viaja entre ellos. En producción la cookie se emite con <code>SameSite=None; Secure</code>, y en local con <code>Lax</code>.</p>
+<h3>Del dato de ejemplo al dato real</h3>
+<p>Conectar vista a vista dejó restos de datos de ejemplo mezclados con datos reales (sección 4). Hasta que no se probó la aplicación completa con datos propios no se vieron, porque cada pantalla funcionaba bien por separado.</p>
+<h3>Probar la validación</h3>
+<p>El protocolo de pruebas, ejecutado contra la API, encontró un fallo: un JSON malformado devuelve un error 400 con una página HTML y la traza del error en lugar de una respuesta JSON. Quedó 19 de 20 en los casos ejecutados por API. Además, el entorno local compartía puertos con otros proyectos (5432, 3000 y 5173), por lo que Tupper usa 5434, 3001 y 5174.</p>
+
+<h2>7. Pendiente y siguientes pasos</h2>
+<ul>
+<li>Terminar de conectar a la API el calendario guardado, el perfil (nombre y correo) y la lista de la compra.</li>
+<li>Calendario editable: vista semanal, sustituir una comida y regenerar (US-14 a 16).</li>
+<li>Calidad: más tests de integración (US-17), validación y saneado de entradas (US-18) y la respuesta JSON para el JSON malformado.</li>
+<li>Ejecutar a mano la parte del protocolo de pruebas que falta: interfaz, fotos, calendario con datos y responsive.</li>
+<li>Despliegue final, memoria (apartados 4 a 7 y anexos) y ensayo de la defensa.</li>
+</ul>
+</body></html>
