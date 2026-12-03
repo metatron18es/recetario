@@ -37,6 +37,9 @@ const TEXTOS: Record<string, string> = {
   INVALID_ALLERGIES: 'Las alergias indicadas no son válidas (máximo 10 propias de hasta 40 caracteres)',
   ALLERGIES_LOAD_FAILED: 'No se pudieron cargar las alergias',
   ALLERGIES_UPDATE_FAILED: 'No se pudieron guardar las alergias',
+  INVALID_PREFERENCES: 'Elige un tipo de dieta y un objetivo calórico entre 800 y 5000 kcal',
+  PREFERENCES_LOAD_FAILED: 'No se pudieron cargar las preferencias',
+  PREFERENCES_UPDATE_FAILED: 'No se pudieron guardar las preferencias',
   INGREDIENTS_LOAD_FAILED: 'No se pudo cargar el catálogo de ingredientes',
 }
 

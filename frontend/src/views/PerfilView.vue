@@ -11,12 +11,14 @@ import TpChipGroup from '../components/molecules/tp-chip-group.vue'
 import TpNotification from '../components/molecules/tp-notification.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useRecetarioStore } from '../stores/recetario'
-import { guardarMisAlergias, listarAlergias, obtenerMisAlergias } from '../lib/api'
+import { guardarMisAlergias, guardarMisPreferencias, listarAlergias, obtenerMisAlergias, obtenerMisPreferencias } from '../lib/api'
 
 const store = useRecetarioStore()
 const opcionesAlergia = computed(() => store.alergiasDisponibles.map((a) => ({ id: a.id, label: a.nombre })))
 
 // US-10: borrador de alergias; solo se guarda al pulsar "Guardar cambios".
+const dieta = ref(store.preferencia.tipoDieta as string)
+const kcal = ref(String(store.preferencia.objetivoCaloricoDiario))
 const seleccion = ref<number[]>([...store.alergiasUsuario])
 const propias = ref<string[]>([])
 const nueva = ref('')
@@ -52,6 +54,8 @@ function quitarPropia(nombre: string) {
 }
 
 function cancelar() {
+  dieta.value = store.preferencia.tipoDieta
+  kcal.value = String(store.preferencia.objetivoCaloricoDiario)
   seleccion.value = [...store.alergiasUsuario]
   propias.value = []
   nueva.value = ''
@@ -63,7 +67,14 @@ async function guardar() {
   guardando.value = true
   error.value = ''
   guardado.value = false
+  const objetivo = Number(kcal.value)
+  if (!Number.isInteger(objetivo) || objetivo < 800 || objetivo > 5000) {
+    error.value = 'El objetivo calórico debe ser un número entero entre 800 y 5000 kcal.'
+    guardando.value = false
+    return
+  }
   try {
+    store.cargarPreferenciasApi(await guardarMisPreferencias({ dietType: dieta.value, dailyCalorieGoal: objetivo }))
     const mias = await guardarMisAlergias({ allergyIds: seleccion.value, custom: propias.value })
     // Las propias ya están creadas en el catálogo: se recarga para que pasen a ser opciones normales.
     store.cargarAlergiasApi(await listarAlergias(), mias)
@@ -78,8 +89,9 @@ async function guardar() {
 
 onMounted(async () => {
   try {
-    const [catalogo, mias] = await Promise.all([listarAlergias(), obtenerMisAlergias()])
+    const [catalogo, mias, prefs] = await Promise.all([listarAlergias(), obtenerMisAlergias(), obtenerMisPreferencias()])
     store.cargarAlergiasApi(catalogo, mias)
+    store.cargarPreferenciasApi(prefs)
     cancelar()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'No se han podido cargar las alergias.'
@@ -110,13 +122,13 @@ onMounted(async () => {
     <tp-card>
       <tp-section-header title="Objetivo nutricional" hint="Usamos esto para ajustar las raciones y el calendario semanal." />
       <div class="two-col">
-        <tp-select id="dieta" label="Tipo de dieta" v-model="store.preferencia.tipoDieta">
+        <tp-select id="dieta" label="Tipo de dieta" v-model="dieta" @update:model-value="guardado = false">
             <option>Omnívora</option>
             <option>Vegetariana</option>
             <option>Vegana</option>
             <option>Pescetariana</option>
           </tp-select>
-        <tp-input id="kcal" label="Objetivo calórico diario" v-model="store.preferencia.objetivoCaloricoDiario" type="number" />
+        <tp-input id="kcal" label="Objetivo calórico diario" v-model="kcal" type="number" min="800" max="5000" @update:model-value="guardado = false" />
       </div>
     </tp-card>
 
@@ -136,7 +148,7 @@ onMounted(async () => {
     </tp-card>
 
     <tp-notification v-if="error" type="error">{{ error }}</tp-notification>
-    <tp-notification v-if="guardado" type="success">Alergias guardadas.</tp-notification>
+    <tp-notification v-if="guardado" type="success">Preferencias guardadas.</tp-notification>
 
     <div class="form-actions">
       <tp-button variant="secondary" :disabled="guardando" @click="cancelar">Cancelar</tp-button>
