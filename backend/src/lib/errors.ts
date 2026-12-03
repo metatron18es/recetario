@@ -45,6 +45,7 @@ const MESSAGES = {
   INVALID_PREFERENCES: 'Invalid preferences: unknown diet type or daily calorie goal outside 800-5000',
   PREFERENCES_LOAD_FAILED: 'Could not load preferences',
   PREFERENCES_UPDATE_FAILED: 'Could not save preferences',
+  INVALID_MAX_REPEATS: 'maxRepeats must be an integer between 1 and 7',
   CALENDAR_NOT_ENOUGH_RECIPES: 'Not enough eligible recipes to build a valid weekly calendar',
   CALENDAR_GENERATE_FAILED: 'Could not generate the calendar',
 } as const

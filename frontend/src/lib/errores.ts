@@ -34,6 +34,7 @@ const TEXTOS: Record<string, string> = {
   IMAGE_UPLOAD_FAILED: 'No se pudo subir una foto',
   IMAGE_NOT_FOUND: 'Una foto no se ha subido bien. Vuelve a intentarlo',
   INVALID_IMAGES: 'Demasiadas fotos: máximo 5 en la receta y 3 por paso',
+  INVALID_MAX_REPEATS: 'El máximo de repeticiones debe ser un número entre 1 y 7',
   INVALID_ALLERGIES: 'Las alergias indicadas no son válidas (máximo 10 propias de hasta 40 caracteres)',
   ALLERGIES_LOAD_FAILED: 'No se pudieron cargar las alergias',
   ALLERGIES_UPDATE_FAILED: 'No se pudieron guardar las alergias',

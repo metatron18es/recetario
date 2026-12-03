@@ -52,4 +52,18 @@ describe('POST /api/me/calendar/generate', () => {
     expect(res.body.error.code).toBe('CALENDAR_NOT_ENOUGH_RECIPES')
     expect(res.body.error.missingMealTypes).toContain('Cena')
   })
+
+  it('rejects an invalid maxRepeats', async () => {
+    db.receta.findMany.mockResolvedValue(MEAL_TYPES.map((m, i) => row(i + 1, m)))
+    const res = await post().send({ maxRepeats: 0 })
+    expect(res.status).toBe(400)
+    expect(res.body.code ?? res.body.error?.code).toBe('INVALID_MAX_REPEATS')
+  })
+
+  it('reports repeated recipes when there are not enough', async () => {
+    db.receta.findMany.mockResolvedValue(MEAL_TYPES.map((m, i) => row(i + 1, m)))
+    const res = await post().send({ maxRepeats: 3 })
+    expect(res.status).toBe(201)
+    expect(res.body.repeatedRecipeIds).toHaveLength(5)
+  })
 })

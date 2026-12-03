@@ -3,7 +3,9 @@ import { DEFAULT_PREFERENCES, type DietType } from '@recetario/shared'
 import { prisma } from '../lib/prisma.js'
 import { requireUserId } from '../lib/auth.js'
 import { sendError } from '../lib/errors.js'
-import { generateCalendar } from '../lib/calendar-engine.js'
+import { z } from 'zod'
+import { validate } from '../lib/validate.js'
+import { MAX_REPEATS_LIMIT, generateCalendar } from '../lib/calendar-engine.js'
 
 export const calendarRouter = Router()
 
@@ -15,7 +17,11 @@ function weekStart(now = new Date()): Date {
 }
 
 // US-12: generates and saves the weekly calendar from every recipe in the app (they are public).
-calendarRouter.post('/me/calendar/generate', async (req, res) => {
+const generateBody = z
+  .object({ maxRepeats: z.number().int().min(1).max(MAX_REPEATS_LIMIT).optional() })
+  .default({})
+
+calendarRouter.post('/me/calendar/generate', validate({ body: { schema: generateBody, fallback: 'INVALID_MAX_REPEATS' } }), async (req, res) => {
   const usuarioId = requireUserId(req, res)
   if (usuarioId === null) return
   try {
@@ -45,6 +51,7 @@ calendarRouter.post('/me/calendar/generate', async (req, res) => {
         diet: (pref?.tipoDieta ?? DEFAULT_PREFERENCES.dietType) as DietType,
         dailyKcalGoal: pref?.objetivoCaloricoDiario ?? DEFAULT_PREFERENCES.dailyCalorieGoal,
         allergyIds: allergies.map((a) => a.alergiaId),
+        maxRepeats: req.body.maxRepeats,
       },
     )
     if (!result.ok) {
@@ -67,6 +74,7 @@ calendarRouter.post('/me/calendar/generate', async (req, res) => {
       startDate: fechaInicio.toISOString().slice(0, 10),
       entries: result.entries,
       dailyKcal: result.dailyKcal,
+      repeatedRecipeIds: result.repeatedRecipeIds,
     })
   } catch {
     sendError(res, 500, 'CALENDAR_GENERATE_FAILED')
