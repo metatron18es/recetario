@@ -173,3 +173,37 @@ export async function subirImagen(dataUrl: string): Promise<string> {
   if (!res.ok) throw new Error(textoDeError(body.error?.code))
   return body.file
 }
+
+export interface AlergiaApi {
+  id: number
+  name: string
+}
+
+// US-10: catálogo público de alergias e intolerancias.
+export async function listarAlergias(): Promise<AlergiaApi[]> {
+  const res = await fetch(`${API_URL}/api/allergies`, { credentials: 'include' })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(textoDeError(body.error?.code))
+  return body
+}
+
+// US-10: alergias del usuario de la sesión.
+export async function obtenerMisAlergias(): Promise<AlergiaApi[]> {
+  const res = await fetch(`${API_URL}/api/me/allergies`, { credentials: 'include' })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(textoDeError(body.error?.code))
+  return body
+}
+
+// US-10: reemplaza las alergias del usuario (ids del catálogo + nombres libres) y devuelve la lista final.
+export async function guardarMisAlergias(datos: { allergyIds: number[]; custom: string[] }): Promise<AlergiaApi[]> {
+  const res = await fetch(`${API_URL}/api/me/allergies`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+  })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(textoDeError(body.error?.code))
+  return body
+}

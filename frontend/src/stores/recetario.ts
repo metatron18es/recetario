@@ -360,6 +360,11 @@ export const useRecetarioStore = defineStore('recetario', {
       if (idx === -1) this.alergiasUsuario.push(alergiaId)
       else this.alergiasUsuario.splice(idx, 1)
     },
+    // US-10: catálogo y alergias del usuario según la API (sustituyen a los de ejemplo).
+    cargarAlergiasApi(catalogo: { id: number; name: string }[], mias: { id: number }[]) {
+      this.alergiasDisponibles = catalogo.map((a) => ({ id: a.id, nombre: a.name }))
+      this.alergiasUsuario = mias.map((a) => a.id)
+    },
     toggleComprado(ingredienteId: number) {
       if (this.comprados.has(ingredienteId)) this.comprados.delete(ingredienteId)
       else this.comprados.add(ingredienteId)
