@@ -3,6 +3,7 @@ import cors from 'cors'
 import { healthRouter } from './routes/health.js'
 import { authRouter } from './routes/auth.js'
 import { recipesRouter } from './routes/recipes.js'
+import { allergiesRouter } from './routes/allergies.js'
 import { imagesRouter } from './routes/images.js'
 import { UPLOADS_DIR } from './lib/storage.js'
 
@@ -22,6 +23,7 @@ export function createApp() {
   // images before recipes: `/recipes/images` must not match `/recipes/:id`.
   app.use('/api', imagesRouter)
   app.use('/api', recipesRouter)
+  app.use('/api', allergiesRouter)
   app.use('/uploads', express.static(UPLOADS_DIR, { fallthrough: false }))
 
   return app
