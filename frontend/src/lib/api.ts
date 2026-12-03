@@ -232,3 +232,28 @@ export async function guardarMisPreferencias(datos: PreferenciasApi): Promise<Pr
   if (!res.ok) throw new Error(textoDeError(body.error?.code))
   return body
 }
+
+export interface CalendarioGeneradoApi {
+  startDate: string
+  entries: { day: string; mealType: MealType; recipeId: number }[]
+  dailyKcal: Record<string, number>
+  // Recetas que aparecen más de una vez en la semana.
+  repeatedRecipeIds: number[]
+}
+
+// US-12/US-13: genera y guarda el calendario de la semana; `maxRepeats` limita las veces que se repite una receta.
+export async function generarCalendario(maxRepeats?: number): Promise<CalendarioGeneradoApi> {
+  const res = await fetch(`${API_URL}/api/me/calendar/generate`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(maxRepeats ? { maxRepeats } : {}),
+  })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const faltan: string[] = body.error?.missingMealTypes ?? []
+    const base = textoDeError(body.error?.code)
+    throw new Error(faltan.length ? `${base} (faltan recetas de: ${faltan.join(', ')})` : base)
+  }
+  return body
+}

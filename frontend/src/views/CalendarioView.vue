@@ -6,6 +6,8 @@ import TpPageHeader from '../components/molecules/tp-page-header.vue'
 import TpSelect from '../components/atoms/tp-select.vue'
 import TpAutocomplete from '../components/molecules/tp-autocomplete.vue'
 import TpChip from '../components/atoms/tp-chip.vue'
+import TpNotification from '../components/molecules/tp-notification.vue'
+import { generarCalendario, listarRecetas } from '../lib/api'
 import { sesion } from '../lib/sesion'
 import { DIETAS, useRecetarioStore, type TipoDieta } from '../stores/recetario'
 
@@ -73,15 +75,31 @@ function celda(dia: (typeof store.dias)[number], momento: (typeof store.momentos
   return receta && cumpleFiltros(receta) ? receta : undefined
 }
 
-function generarAutomaticamente() {
-  // Fase de esqueleto: el motor de reglas real llegará con el backend (aquí ya filtra por dieta y alergias; falta el objetivo calórico).
-  for (const dia of store.dias) {
-    for (const momento of store.momentos) {
-      const candidatas = store.recetas.filter((r) => r.tipoComida === momento && cumpleFiltros(r))
-      if (candidatas.length === 0) continue
-      const elegida = candidatas[Math.floor(Math.random() * candidatas.length)]
-      store.asignarReceta(dia, momento, elegida.id)
-    }
+// US-12/US-13: el motor del backend usa dieta, alergias y objetivo calórico del perfil.
+const MAX_REPETICIONES = [1, 2, 3, 4, 5, 6, 7]
+const maxRepeticiones = ref(2)
+const generando = ref(false)
+const errorGenerar = ref('')
+const repetidas = ref<string[]>([])
+
+async function generarAutomaticamente() {
+  errorGenerar.value = ''
+  repetidas.value = []
+  if (!sesion.value) {
+    errorGenerar.value = 'Inicia sesión para generar tu calendario automático.'
+    return
+  }
+  generando.value = true
+  try {
+    const generado = await generarCalendario(maxRepeticiones.value)
+    // Los ids del calendario son los de la API: se cargan sus recetas para poder mostrarlas.
+    ;(await listarRecetas()).forEach((r) => store.guardarRecetaApi(r))
+    store.cargarCalendarioApi(generado.entries)
+    repetidas.value = generado.repeatedRecipeIds.map((id) => store.recetaPorId(id)?.nombre ?? `#${id}`)
+  } catch (e) {
+    errorGenerar.value = e instanceof Error ? e.message : 'No se pudo generar el calendario.'
+  } finally {
+    generando.value = false
   }
 }
 </script>
@@ -92,9 +110,19 @@ function generarAutomaticamente() {
       <div class="actions">
         <tp-button variant="ghost">← Semana anterior</tp-button>
         <tp-button variant="ghost">Semana siguiente →</tp-button>
-        <tp-button class="generate" @click="generarAutomaticamente">Generar automáticamente</tp-button>
+        <tp-select id="max-repeticiones" label="Máx. repeticiones por receta" v-model.number="maxRepeticiones" class="max-repeats">
+          <option v-for="n in MAX_REPETICIONES" :key="n" :value="n">{{ n }}</option>
+        </tp-select>
+        <tp-button class="generate" :disabled="generando" @click="generarAutomaticamente">
+          {{ generando ? 'Generando…' : 'Generar automáticamente' }}
+        </tp-button>
       </div>
     </tp-page-header>
+
+    <tp-notification v-if="errorGenerar" type="error">{{ errorGenerar }}</tp-notification>
+    <tp-notification v-else-if="repetidas.length" type="warning">
+      Con las recetas disponibles se repiten esta semana: {{ repetidas.join(', ') }}.
+    </tp-notification>
 
     <div class="day-tabs" role="tablist" aria-label="Día de la semana">
       <button
@@ -267,6 +295,10 @@ function generarAutomaticamente() {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.actions .max-repeats {
+  grid-column: 1 / -1;
 }
 
 .actions .generate {
