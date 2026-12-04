@@ -5,7 +5,7 @@ import TpEmptyState from '../components/molecules/tp-empty-state.vue'
 import TpButton from '../components/atoms/tp-button.vue'
 import TpRecipeCard from '../components/molecules/tp-recipe-card.vue'
 import TpPageHeader from '../components/molecules/tp-page-header.vue'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { MEAL_TYPES } from '@recetario/shared'
 import { useRecetarioStore, type TipoComida } from '../stores/recetario'
 import { sesion } from '../lib/sesion'
@@ -19,39 +19,45 @@ const cargando = ref(true)
 const error = ref('')
 const ids = ref<number[]>([])
 
-// US-09: la API filtra; se guarda cada resultado en el store (sin borrar el resto) y se muestran solo los ids devueltos.
-let peticion = 0
-async function buscar() {
-  const actual = ++peticion
+// Se piden todas las recetas una sola vez (la API pagina, pero listarRecetas junta las páginas) y el filtrado
+// por tipo y texto se hace en el cliente, sobre lo ya cargado: es instantáneo y no hace más peticiones.
+async function cargar() {
   try {
-    const lista = await listarRecetas({
-      q: busqueda.value.trim() || undefined,
-      mealType: filtro.value === 'Todas' ? undefined : filtro.value,
-    })
-    if (actual !== peticion) return
+    const lista = await listarRecetas()
     lista.forEach((r) => store.guardarRecetaApi(r))
     ids.value = lista.map((r) => r.id)
     error.value = ''
   } catch (e) {
-    if (actual !== peticion) return
     error.value = e instanceof Error ? e.message : 'No se han podido cargar las recetas.'
   } finally {
-    if (actual === peticion) cargando.value = false
+    cargando.value = false
   }
 }
+onMounted(cargar)
 
-let temporizador: ReturnType<typeof setTimeout>
-watch(busqueda, () => {
-  clearTimeout(temporizador)
-  temporizador = setTimeout(buscar, 300)
+const normalizar = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
+const recetasFiltradas = computed(() => {
+  const texto = normalizar(busqueda.value.trim())
+  const nombreIngrediente = new Map(store.ingredientes.map((i) => [i.id, normalizar(i.nombre)]))
+  return ids.value
+    .map((id) => store.recetas.find((r) => r.id === id))
+    .filter((r) => r !== undefined)
+    .filter((r) => filtro.value === 'Todas' || r.tipoComida === filtro.value)
+    .filter(
+      (r) =>
+        !texto ||
+        normalizar(r.nombre).includes(texto) ||
+        r.ingredientes.some((i) => nombreIngrediente.get(i.ingredienteId)?.includes(texto)),
+    )
 })
-watch(filtro, buscar)
-onMounted(buscar)
-onUnmounted(() => clearTimeout(temporizador))
 
-const recetasFiltradas = computed(() =>
-  ids.value.map((id) => store.recetas.find((r) => r.id === id)).filter((r) => r !== undefined),
-)
+// Paginación en cliente: 16 recetas por página.
+const POR_PAGINA = 16
+const pagina = ref(1)
+const totalPaginas = computed(() => Math.max(1, Math.ceil(recetasFiltradas.value.length / POR_PAGINA)))
+const recetasPagina = computed(() => recetasFiltradas.value.slice((pagina.value - 1) * POR_PAGINA, pagina.value * POR_PAGINA))
+watch([busqueda, filtro], () => (pagina.value = 1))
 </script>
 
 <template>
@@ -69,8 +75,14 @@ const recetasFiltradas = computed(() =>
     </div>
 
     <div class="grid">
-      <tp-recipe-card v-for="receta in recetasFiltradas" :key="receta.id" :recipe="receta" />
+      <tp-recipe-card v-for="receta in recetasPagina" :key="receta.id" :recipe="receta" />
     </div>
+
+    <nav v-if="totalPaginas > 1" class="pager" aria-label="Paginación">
+      <tp-button variant="secondary" :disabled="pagina === 1" @click="pagina--">Anterior</tp-button>
+      <span>Página {{ pagina }} de {{ totalPaginas }}</span>
+      <tp-button variant="secondary" :disabled="pagina === totalPaginas" @click="pagina++">Siguiente</tp-button>
+    </nav>
 
     <tp-empty-state v-if="cargando">Cargando recetas…</tp-empty-state>
     <tp-empty-state v-else-if="error">{{ error }}</tp-empty-state>
@@ -89,6 +101,13 @@ const recetasFiltradas = computed(() =>
 .search {
   flex: 1 1 100%;
   min-width: 0;
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
 }
 
 .grid {
