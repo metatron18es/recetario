@@ -9,7 +9,6 @@ import imgPorridgeAvena from '../assets/recipes/porridge-avena.svg'
 import imgSalmonVerduras from '../assets/recipes/salmon-verduras.svg'
 import imgHummusCrudites from '../assets/recipes/hummus-crudites.svg'
 import imgWrapPollo from '../assets/recipes/wrap-pollo.svg'
-import imgPlaceholder from '../assets/recipes/placeholder.svg'
 
 export type TipoComida = MealType
 export type TipoDieta = 'Vegana' | 'Vegetariana' | 'Pescetariana' | 'Omnívora'
@@ -18,7 +17,10 @@ export type DiaSemana = 'Lun' | 'Mar' | 'Mié' | 'Jue' | 'Vie' | 'Sáb' | 'Dom'
 // Orden de menos a más permisiva; una dieta admite los ingredientes de las anteriores o iguales.
 export const DIETAS: TipoDieta[] = ['Vegana', 'Vegetariana', 'Pescetariana', 'Omnívora']
 
-export const IMAGEN_PLACEHOLDER = imgPlaceholder
+// Imagen por defecto de una receta sin fotos: una de las demo, elegida por el id para que sea "aleatoria"
+// pero estable (la misma receta muestra siempre la misma).
+const IMAGENES_POR_DEFECTO = [imgBowlQuinoa, imgTostadaAguacate, imgCurryGarbanzos, imgEnsaladaLentejas, imgPorridgeAvena, imgSalmonVerduras, imgHummusCrudites, imgWrapPollo]
+export const imagenPorDefecto = (id: number) => IMAGENES_POR_DEFECTO[Math.abs(id) % IMAGENES_POR_DEFECTO.length]
 
 // Unidades disponibles para las cantidades de ingredientes.
 export const UNIDADES = [
@@ -290,7 +292,7 @@ function recetaDesdeApi(r: RecetaApi): Receta {
     ingredientes: r.ingredients.map((i) => ({ ingredienteId: i.ingredientId, cantidad: i.quantity, unidad: i.unit })),
     pasos: r.steps.map((p) => ({ texto: p.text, ...(p.images.length ? { imagenes: p.images.map(urlImagen) } : {}) })),
     gradiente: 'linear-gradient(135deg,var(--leaf),var(--green))',
-    imagenes: r.images.length ? r.images.map(urlImagen) : [IMAGEN_PLACEHOLDER],
+    imagenes: r.images.length ? r.images.map(urlImagen) : [imagenPorDefecto(r.id)],
     autorId: r.author?.id ?? null,
   }
 }
